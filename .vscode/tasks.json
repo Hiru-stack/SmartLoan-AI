@@ -1,0 +1,10 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build ML Model",
+			"type": "shell",
+			"command": "C:/Users/User/AppData/Local/Programs/Python/Python313/python.exe models/create_model.py"
+		}
+	]
+}

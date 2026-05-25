@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLoan AI - Intelligent Loan Approval Prediction</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- jsPDF and html2canvas for PDF report generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>SmartLoan AI</span>
+            </div>
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="dashboard">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="prediction">
+                <i class="fas fa-magic"></i>
+                <span>Loan Prediction</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="risk-analysis">
+                <i class="fas fa-shield-alt"></i>
+                <span>Risk Analysis</span>
+            </a>
+            <a href="#" class="nav-item" data-tab="recommendations">
+                <i class="fas fa-lightbulb"></i>
+                <span>Recommendations</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>User</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>SmartLoan AI</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Dashboard Tab -->
+            <section id="dashboard-tab" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2>Welcome to SmartLoan AI</h2>
+                    <p>Intelligent Loan Approval Prediction and Credit Risk Analytics Platform</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Approval Rate</h3>
+                            <p class="stat-value" id="statApprovalRate">65.5%</p>
+                            <p class="stat-label">Last 30 Days</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Predictions</h3>
+                            <p class="stat-value" id="statTotalPredictions">1,234</p>
+                            <p class="stat-label">All Time</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Avg. Risk Score</h3>
+                            <p class="stat-value" id="statAvgRiskScore">45.3</p>
+                            <p class="stat-label">Out of 100</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Avg. Loan Amount</h3>
+                            <p class="stat-value" id="statAvgLoan">Rs. 1.8M</p>
+                            <p class="stat-label">Approved Applications</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="switchTab('prediction')">
+                                <i class="fas fa-file-invoice"></i>
+                                <span>New Prediction</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Download Report</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-history"></i>
+                                <span>View History</span>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Recent Predictions</h3>
+                        <div class="recent-list" id="recentPredictionsList">
+                            <!-- Dynamically populated from JS -->
+                            <div class="recent-item approved">
+                                <span>Roshan Perera</span>
+                                <span class="badge success">APPROVED</span>
+                            </div>
+                            <div class="recent-item rejected">
+                                <span>Nirmala De Silva</span>
+                                <span class="badge danger">REJECTED</span>
+                            </div>
+                            <div class="recent-item approved">
+                                <span>Anil Jayawardena</span>
+                                <span class="badge success">APPROVED</span>
+                            </div>
+                            <div class="recent-item approved">
+                                <span>Samanthi Koraluwa</span>
+                                <span class="badge success">APPROVED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Prediction Tab -->
+            <section id="prediction-tab" class="tab-content">
+                <div class="prediction-container">
+                    <div class="prediction-form-section">
+                        <h2>Loan Application Form</h2>
+                        <p>Enter applicant details for instant AI-powered loan prediction</p>
+
+                        <form id="loanForm" class="loan-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gender">Gender *</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="married">Marital Status *</label>
+                                    <select id="married" name="married" required>
+                                        <option value="">Select Status</option>
+                                        <option value="Yes">Married</option>
+                                        <option value="No">Unmarried</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="dependents">Dependents *</label>
+                                    <select id="dependents" name="dependents" required>
+                                        <option value="">Select Number</option>
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3+">3+</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="education">Education *</label>
+                                    <select id="education" name="education" required>
+                                        <option value="">Select Education</option>
+                                        <option value="Graduate">Graduate</option>
+                                        <option value="Not Graduate">Not Graduate</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="self_employed">Employment Status *</label>
+                                    <select id="self_employed" name="self_employed" required>
+                                        <option value="">Select Status</option>
+                                        <option value="No">Salaried</option>
+                                        <option value="Yes">Self-Employed</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="property_area">Property Area *</label>
+                                    <select id="property_area" name="property_area" required>
+                                        <option value="">Select Area</option>
+                                        <option value="Urban">Urban</option>
+                                        <option value="Semiurban">Semi-Urban</option>
+                                        <option value="Rural">Rural</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="applicant_income">Applicant Income (LKR / Rs.) *</label>
+                                    <input type="number" id="applicant_income" name="applicant_income" 
+                                           placeholder="e.g., 300000" min="0" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="coapplicant_income">Co-Applicant Income (LKR / Rs.) *</label>
+                                    <input type="number" id="coapplicant_income" name="coapplicant_income" 
+                                           placeholder="e.g., 150000" min="0" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="loan_amount">Loan Amount (LKR / Rs.) *</label>
+                                    <input type="number" id="loan_amount" name="loan_amount" 
+                                           placeholder="e.g., 5000000" min="0" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loan_term">Loan Term (Months) *</label>
+                                    <input type="number" id="loan_term" name="loan_term" 
+                                           placeholder="e.g., 360" min="0" max="480" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="credit_history">Credit History *</label>
+                                    <select id="credit_history" name="credit_history" required>
+                                        <option value="">Select Option</option>
+                                        <option value="1">Yes (Good Credit)</option>
+                                        <option value="0">No (No/Bad Credit)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>&nbsp;</label>
+                                    <button type="submit" class="btn-submit">
+                                        <i class="fas fa-bolt"></i> Predict Now
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Prediction Results -->
+                    <div class="prediction-result-section" id="resultSection" style="display: none;">
+                        <h2>Prediction Results</h2>
+
+                        <div class="result-cards">
+                            <div class="result-card main-result">
+                                <div class="result-status" id="resultStatus">
+                                    <!-- Dynamically filled -->
+                                </div>
+                                <div class="result-probability">
+                                    <p>Approval Probability</p>
+                                    <div class="probability-meter">
+                                        <div class="probability-bar" id="probabilityBar"></div>
+                                    </div>
+                                    <p id="probabilityText">0%</p>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <h3>Risk Assessment</h3>
+                                <div class="risk-info">
+                                    <div class="risk-score-circle">
+                                        <span id="riskScore">0</span>
+                                        <p>Risk Score</p>
+                                    </div>
+                                    <div class="risk-category">
+                                        <p>Risk Level:</p>
+                                        <span id="riskCategory">—</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="result-card">
+                                <h3>Confidence Level</h3>
+                                <div class="confidence-meter">
+                                    <div class="meter-fill" id="confidenceFill"></div>
+                                </div>
+                                <p id="confidenceText">0%</p>
+                                <p class="small-text">Model Prediction Confidence</p>
+                            </div>
+                        </div>
+
+                        <div class="card full-width">
+                            <h3>Financial Insights & Recommendations</h3>
+                            <div class="insights-list" id="insightsList">
+                                <!-- Dynamically filled -->
+                            </div>
+                        </div>
+
+                        <div class="card full-width">
+                            <h3>Applicant Summary</h3>
+                            <div class="summary-grid" id="summaryGrid">
+                                <!-- Dynamically filled -->
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-action download-btn">
+                                <i class="fas fa-download"></i> Download Report
+                            </button>
+                            <button class="btn-action" onclick="document.getElementById('loanForm').reset(); document.getElementById('resultSection').style.display='none';">
+                                <i class="fas fa-redo"></i> New Prediction
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Tab -->
+            <section id="analytics-tab" class="tab-content">
+                <h2>Loan Analytics Dashboard</h2>
+                <p class="section-subtitle">Comprehensive insights into loan applications and predictions</p>
+
+                <div class="analytics-grid">
+                    <div class="card full-width">
+                        <h3>Approval Rate by Property Area</h3>
+                        <canvas id="areaChart"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Risk Distribution</h3>
+                        <canvas id="riskChart"></canvas>
+                    </div>
+
+                    <div class="card">
+                        <h3>Approval Rate by Income</h3>
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+
+                    <div class="card full-width">
+                        <h3>Approval Trends Over Time</h3>
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Risk Analysis Tab -->
+            <section id="risk-analysis-tab" class="tab-content">
+                <h2>Risk Analysis & Guidelines</h2>
+                <p class="section-subtitle">Understanding risk categories and assessment criteria</p>
+
+                <div class="risk-guidelines">
+                    <div class="guideline-card low-risk">
+                        <div class="guideline-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>Low Risk (0-30)</h3>
+                        <p><strong>Description:</strong> Low risk applicant with strong financial profile</p>
+                        <p><strong>Recommendation:</strong> Approve with standard terms</p>
+                        <ul>
+                            <li>Good credit history</li>
+                            <li>Strong income stability</li>
+                            <li>Low loan-to-income ratio</li>
+                            <li>Positive employment history</li>
+                        </ul>
+                    </div>
+
+                    <div class="guideline-card medium-risk">
+                        <div class="guideline-icon">
+                            <i class="fas fa-meh"></i>
+                        </div>
+                        <h3>Medium Risk (31-70)</h3>
+                        <p><strong>Description:</strong> Medium risk applicant requiring standard review</p>
+                        <p><strong>Recommendation:</strong> Approve with additional verification</p>
+                        <ul>
+                            <li>Moderate credit history</li>
+                            <li>Fair income stability</li>
+                            <li>Moderate loan-to-income ratio</li>
+                            <li>Some variations in profile</li>
+                        </ul>
+                    </div>
+
+                    <div class="guideline-card high-risk">
+                        <div class="guideline-icon">
+                            <i class="fas fa-frown"></i>
+                        </div>
+                        <h3>High Risk (71-100)</h3>
+                        <p><strong>Description:</strong> High risk applicant requiring careful review</p>
+                        <p><strong>Recommendation:</strong> Requires manual review and assessment</p>
+                        <ul>
+                            <li>Poor/no credit history</li>
+                            <li>Unstable income</li>
+                            <li>High loan-to-income ratio</li>
+                            <li>Multiple risk factors</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card full-width">
+                    <h3>Risk Assessment Factors</h3>
+                    <div class="factors-list">
+                        <div class="factor">
+                            <span class="factor-weight">35%</span>
+                            <span class="factor-name">Credit History</span>
+                            <span class="factor-desc">Most critical factor in risk assessment</span>
+                        </div>
+                        <div class="factor">
+                            <span class="factor-weight">25%</span>
+                            <span class="factor-name">Loan-to-Income Ratio</span>
+                            <span class="factor-desc">Debt repayment capacity indicator</span>
+                        </div>
+                        <div class="factor">
+                            <span class="factor-weight">20%</span>
+                            <span class="factor-name">Employment Status</span>
+                            <span class="factor-desc">Income stability and continuity</span>
+                        </div>
+                        <div class="factor">
+                            <span class="factor-weight">15%</span>
+                            <span class="factor-name">Dependents & Family</span>
+                            <span class="factor-desc">Financial obligations and commitments</span>
+                        </div>
+                        <div class="factor">
+                            <span class="factor-weight">5%</span>
+                            <span class="factor-name">Property Area</span>
+                            <span class="factor-desc">Collateral location and market value</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card full-width" style="margin-top: 2rem;">
+                    <h3>High-Risk Applicants</h3>
+                    <p class="small-text" style="margin-bottom: 1.5rem; color: var(--text-muted);">Applicants flagged with critical credit risk factors requiring immediate manual underwriting review.</p>
+                    <div class="table-responsive">
+                        <table class="risk-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 2px solid var(--border-color); color: var(--text-light); font-weight: 600;">
+                                    <th style="padding: 12px;">ID</th>
+                                    <th>Risk Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Flagged Key Risk Factors</th>
+                                    <th>Loan Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="highRiskApplicantsList">
+                                <!-- Dynamically populated from JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recommendations Tab -->
+            <section id="recommendations-tab" class="tab-content">
+                <h2>Financial Recommendations</h2>
+                <p class="section-subtitle">Best practices and tips for loan approval success</p>
+
+                <div class="recommendations-grid">
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Build Credit History</h3>
+                        <p>Maintain a good credit score by paying bills on time and keeping credit utilization low.</p>
+                        <ul>
+                            <li>Pay all dues on time</li>
+                            <li>Keep credit utilization under 30%</li>
+                            <li>Avoid multiple credit inquiries</li>
+                        </ul>
+                    </div>
+
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h3>Increase Income</h3>
+                        <p>Higher income increases loan eligibility and approval chances.</p>
+                        <ul>
+                            <li>Seek salary increments</li>
+                            <li>Add co-applicants with income</li>
+                            <li>Include secondary income sources</li>
+                        </ul>
+                    </div>
+
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Optimize Loan Amount</h3>
+                        <p>Apply for a loan amount proportional to your income.</p>
+                        <ul>
+                            <li>Keep loan-to-income ratio below 2x</li>
+                            <li>Provide higher down payment</li>
+                            <li>Reduce requested loan amount</li>
+                        </ul>
+                    </div>
+
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h3>Employment Stability</h3>
+                        <p>Stable employment history is crucial for loan approval.</p>
+                        <ul>
+                            <li>Maintain consistent employment</li>
+                            <li>Get job letter from employer</li>
+                            <li>Provide salary slips and documents</li>
+                        </ul>
+                    </div>
+
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Document Preparation</h3>
+                        <p>Complete and accurate documentation ensures faster approval.</p>
+                        <ul>
+                            <li>Income proof documents</li>
+                            <li>Identity and address proof</li>
+                            <li>Bank statements (6-12 months)</li>
+                        </ul>
+                    </div>
+
+                    <div class="rec-card">
+                        <div class="rec-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Property Quality</h3>
+                        <p>Property location and quality affect loan terms and approval.</p>
+                        <ul>
+                            <li>Choose properties in prime areas</li>
+                            <li>Get property valuation done</li>
+                            <li>Ensure clear property title</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

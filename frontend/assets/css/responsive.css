@@ -1,0 +1,670 @@
+/* ============================================
+   Responsive Design Utilities
+   ============================================ */
+
+/* Tablet Devices (768px - 1024px) */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+    }
+
+    .header {
+        left: 240px;
+        padding: 0 var(--spacing-lg);
+    }
+
+    .main-content {
+        margin-left: 240px;
+    }
+
+    .search-bar {
+        width: 200px;
+    }
+
+    .content {
+        padding: var(--spacing-xl);
+    }
+}
+
+/* Small Tablets & Large Phones (600px - 768px) */
+@media (max-width: 768px) {
+    :root {
+        --spacing-xl: 1.5rem;
+        --spacing-2xl: 2rem;
+    }
+
+    /* Sidebar becomes mobile drawer */
+    .sidebar {
+        position: fixed;
+        left: -100%;
+        width: 70vw;
+        max-width: 300px;
+        height: 100vh;
+        z-index: 2000;
+        transition: left 0.3s ease;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .toggle-btn {
+        display: block !important;
+    }
+
+    .sidebar-nav {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .nav-item span {
+        display: inline !important;
+    }
+
+    .logo span {
+        display: inline !important;
+    }
+
+    /* Header adjustment */
+    .header {
+        left: 0 !important;
+        padding: 0 var(--spacing-lg);
+    }
+
+    .menu-btn {
+        display: block !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+    }
+
+    /* Layout adjustments */
+    .search-bar {
+        width: 150px;
+    }
+
+    .notification-badge {
+        width: 18px;
+        height: 18px;
+        font-size: 0.65rem;
+    }
+
+    .content {
+        padding: var(--spacing-lg);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .stat-card {
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Form Grid */
+    .form-row {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: var(--spacing-md);
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .loan-form {
+        padding: var(--spacing-lg);
+    }
+
+    /* Card padding */
+    .card {
+        padding: var(--spacing-lg);
+    }
+
+    .card h3 {
+        font-size: 1.1rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    /* Result cards */
+    .result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .result-card.main-result {
+        grid-column: 1;
+    }
+
+    /* Prediction container */
+    .prediction-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+
+    /* Analytics grid */
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-grid .card {
+        min-height: 300px;
+    }
+
+    /* Guidelines */
+    .risk-guidelines {
+        grid-template-columns: 1fr;
+    }
+
+    .guideline-card {
+        padding: var(--spacing-lg);
+    }
+
+    .guideline-icon {
+        font-size: 2rem;
+    }
+
+    /* Recommendations */
+    .recommendations-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rec-card {
+        padding: var(--spacing-lg);
+    }
+
+    /* Action buttons */
+    .action-buttons {
+        gap: var(--spacing-sm);
+        flex-direction: column;
+    }
+
+    .action-buttons button {
+        min-width: auto;
+        width: 100%;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-sm);
+    }
+
+    .action-btn {
+        padding: var(--spacing-md);
+    }
+
+    .action-btn i {
+        font-size: 1.25rem;
+    }
+
+    /* Factor list */
+    .factor {
+        grid-template-columns: 40px 1fr;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+
+    .factor-weight {
+        font-size: 1.25rem;
+    }
+
+    .factor-name {
+        font-size: 0.95rem;
+    }
+
+    .factor-desc {
+        display: none;
+    }
+
+    /* Dashboard header */
+    .dashboard-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-header p {
+        font-size: 1rem;
+    }
+
+    /* Recent items */
+    .recent-item {
+        font-size: 0.9rem;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+    }
+
+    /* Risk score circle */
+    .risk-score-circle {
+        width: 80px;
+        height: 80px;
+    }
+
+    .risk-score-circle span {
+        font-size: 2rem;
+    }
+
+    /* Header adjustments */
+    .header-right {
+        gap: var(--spacing-lg);
+    }
+}
+
+/* Mobile Phones (400px - 600px) */
+@media (max-width: 600px) {
+    :root {
+        --spacing-md: 0.75rem;
+        --spacing-lg: 1rem;
+        --spacing-xl: 1.25rem;
+        --spacing-2xl: 1.5rem;
+    }
+
+    .header {
+        height: 60px;
+        padding: 0 var(--spacing-md);
+    }
+
+    .header h1 {
+        display: none;
+    }
+
+    .header-left {
+        gap: var(--spacing-sm);
+    }
+
+    .content {
+        padding: var(--spacing-md);
+    }
+
+    .dashboard-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .stat-card {
+        padding: var(--spacing-md);
+        gap: var(--spacing-sm);
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .stat-content h3 {
+        font-size: 0.75rem;
+    }
+
+    .stat-icon {
+        font-size: 1.5rem;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+        border-radius: var(--radius-lg);
+    }
+
+    .card h3 {
+        font-size: 1rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: var(--spacing-sm);
+        font-size: 0.9rem;
+    }
+
+    .btn-submit {
+        padding: var(--spacing-md);
+        font-size: 0.9rem;
+    }
+
+    .search-bar {
+        width: 120px;
+    }
+
+    .search-bar input {
+        padding: 0.4rem var(--spacing-sm);
+    }
+
+    .notifications {
+        font-size: 1.1rem;
+    }
+
+    .notification-badge {
+        width: 16px;
+        height: 16px;
+        font-size: 0.6rem;
+    }
+
+    /* Form adjustments */
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .loan-form {
+        padding: var(--spacing-md);
+    }
+
+    .guideline-card {
+        padding: var(--spacing-md);
+    }
+
+    .guideline-icon {
+        font-size: 1.75rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .guideline-card h3 {
+        margin-bottom: var(--spacing-sm);
+        font-size: 1rem;
+    }
+
+    .guideline-card p {
+        font-size: 0.85rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .guideline-card li {
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) 0;
+    }
+
+    .rec-card {
+        padding: var(--spacing-md);
+    }
+
+    .rec-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+    }
+
+    .rec-card h3 {
+        font-size: 1rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .rec-card p {
+        font-size: 0.85rem;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .rec-card li {
+        font-size: 0.8rem;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .action-btn {
+        padding: var(--spacing-md);
+        gap: var(--spacing-xs);
+    }
+
+    .action-btn i {
+        font-size: 1.1rem;
+    }
+
+    .action-btn span {
+        font-size: 0.8rem;
+    }
+
+    .result-cards {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .result-card {
+        padding: var(--spacing-md);
+    }
+
+    .result-status {
+        font-size: 1.25rem;
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .risk-score-circle {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto var(--spacing-md);
+    }
+
+    .risk-score-circle span {
+        font-size: 1.5rem;
+    }
+
+    .probability-meter,
+    .confidence-meter {
+        height: 6px;
+    }
+
+    .factor {
+        grid-template-columns: 35px 1fr;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm);
+    }
+
+    .factor-weight {
+        font-size: 1rem;
+    }
+
+    .recent-item {
+        padding: var(--spacing-sm);
+        font-size: 0.8rem;
+    }
+
+    .badge {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 0.65rem;
+    }
+
+    /* Sidebar adjustment */
+    .sidebar {
+        width: 75vw;
+    }
+
+    .user-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .action-buttons button {
+        font-size: 0.9rem;
+    }
+}
+
+/* Very Small Phones (< 400px) */
+@media (max-width: 400px) {
+    :root {
+        --spacing-md: 0.5rem;
+        --spacing-lg: 0.75rem;
+        --spacing-xl: 1rem;
+        --spacing-2xl: 1.25rem;
+    }
+
+    body {
+        font-size: 0.9rem;
+    }
+
+    .header {
+        height: 55px;
+        padding: 0 var(--spacing-sm);
+    }
+
+    .content {
+        padding: var(--spacing-sm);
+    }
+
+    .dashboard-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .dashboard-header p {
+        font-size: 0.85rem;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .card h3 {
+        font-size: 0.95rem;
+    }
+
+    .stat-card {
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .stat-content h3 {
+        font-size: 0.7rem;
+    }
+
+    .stat-value {
+        font-size: 1.1rem;
+    }
+
+    .sidebar {
+        width: 80vw;
+    }
+
+    .sidebar-header {
+        padding: var(--spacing-md);
+    }
+
+    .logo {
+        gap: var(--spacing-sm);
+        font-size: 1.25rem;
+    }
+
+    .logo i {
+        font-size: 1.5rem;
+    }
+
+    .nav-item {
+        padding: var(--spacing-md);
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: var(--spacing-sm);
+    }
+
+    .btn-submit {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    .recent-item {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) {
+    .header {
+        height: 55px;
+    }
+
+    .main-content {
+        margin-top: 55px;
+    }
+
+    .content {
+        padding: var(--spacing-md);
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .form-row {
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .dashboard-header {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .stats-grid {
+        gap: var(--spacing-sm);
+        margin-bottom: var(--spacing-lg);
+    }
+}
+
+/* Print styles */
+@media print {
+    .sidebar,
+    .header,
+    .menu-btn,
+    .theme-toggle,
+    .search-bar,
+    .notifications,
+    .action-buttons {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0;
+        margin-top: 0;
+    }
+
+    .content {
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    .card {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    a {
+        color: #0066ff;
+    }
+
+    .tab-content {
+        display: block !important;
+    }
+}
