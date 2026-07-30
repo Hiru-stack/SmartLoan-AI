@@ -1,5 +1,7 @@
 # SmartLoan AI - Intelligent Loan Approval Prediction Platform
 
+![SmartLoan AI Cover Banner](cover_banner.png)
+
 ![SmartLoan AI](https://img.shields.io/badge/SmartLoan-AI-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.8+-green?style=for-the-badge)
 ![Flask](https://img.shields.io/badge/Flask-3.0+-red?style=for-the-badge)
